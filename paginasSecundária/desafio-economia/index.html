@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Desafio de Economia</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="card">
+      <h2>Desafio de Economia</h2>
+      <label for="dailySavings">Quantia a Economizar por Dia:</label>
+      <input type="number" id="dailySavings" placeholder="Ex: 10" />
+
+      <label for="challengeDays">Número de Dias:</label>
+      <input type="number" id="challengeDays" placeholder="Ex: 30" />
+
+      <button onclick="calculateSavingsChallenge()">Iniciar Desafio</button>
+
+      <p id="challengeResult"></p>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simulador de Metas Financeiras</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="card">
+      <h2>Simulador de Metas Financeiras</h2>
+      <p>Insira sua meta financeira e o prazo para alcançá-la.</p>
+      <label for="goalAmount">Valor da Meta:</label>
+      <input type="number" id="goalAmount" placeholder="Ex: 10000" />
+
+      <label for="goalMonths">Prazo (meses):</label>
+      <input type="number" id="goalMonths" placeholder="Ex: 12" />
+
+      <button onclick="calculateGoal()">Calcular</button>
+
+      <p id="goalResult"></p>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Meu Blog Criativo</title>
+
+    <style>
+      body {
+        font-family: "Arial", sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #f9f9f9;
+        color: #333;
+      }
+
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background-color: #333;
+        color: #fff;
+        text-align: center;
+        padding: 1em 0;
+      }
+      #btMenu {
+        background-color: transparent;
+        color: #fff;
+        border: none;
+        padding: 10px;
+        cursor: pointer;
+        margin-right: 25%;
+      }
+
+      main {
+        max-width: 800px;
+        margin: 20px auto;
+        padding: 20px;
+        background-color: #fff;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      }
+
+      article {
+        border-bottom: 1px solid #ccc;
+        margin-bottom: 20px;
+        transition: transform 0.3s ease-in-out;
+      }
+
+      h1 {
+        color: #fff;
+        margin: 0;
+        margin-left: 40%;
+      }
+
+      h2 {
+        color: #333;
+        cursor: pointer;
+        transition: color 0.3s ease-in-out;
+      }
+
+      h3 {
+        color: #555;
+      }
+
+      p {
+        color: #555;
+      }
+
+      a {
+        color: #007bff;
+        text-decoration: none;
+      }
+
+      /* Adicionando estilo ao hover dos artigos e títulos */
+      article:hover {
+        transform: scale(1.02);
+      }
+
+      h2:hover {
+        color: #007bff;
+      }
+
+      /* Estilo para o sumário */
+      #sumario {
+        background-color: #333;
+        color: #fff;
+        padding: 10px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+      }
+
+      #sumario a {
+        color: #fff;
+        text-decoration: none;
+        margin-right: 10px;
+      }
+
+      #sumario a:hover {
+        text-decoration: underline;
+      }
+      /*Menu*/
+      #menu {
+        position: fixed;
+        left: -250px;
+        width: 250px;
+        height: 100%;
+        background: #333;
+        padding-top: 50px;
+        transition: 0.5s;
+      }
+
+      #menu a {
+        padding: 15px;
+        text-decoration: none;
+        font-size: 20px;
+        color: white;
+        display: block;
+        transition: 0.3s;
+      }
+
+      #menu a:hover {
+        background-color: #555;
+      }
+
+      #main {
+        transition: margin-left 0.5s;
+        padding: 16px;
+      }
+      #buttonsContainer {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 10px;
+      }
+
+      #buttonsContainer button {
+        width: 48%; /* Ajuste conforme necessário */
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Finance Blueprints</h1>
+      <button onclick="toggleMenu()" id="btMenu">
+        <img
+          src="https://icon-library.com/images/white-menu-icon/white-menu-icon-0.jpg"
+          height="20"
+          width="20"
+        />
+      </button>
+    </header>
+    <div id="menu">
+      <a href="index.html" onclick="toggleMenu()">Início</a>
+      <a href="planilha1.html" onclick="toggleMenu()">Planilha 1</a>
+      <a href="planilha2.html" onclick="toggleMenu()">Planilha 2</a>
+      <a href="blog.html" onclick="toggleMenu()">Dicas Financeiras</a>
+    </div>
+    <div id="main">
+      <main id="blog-posts">
+        <!-- Sumário -->
+        <div id="sumario">
+          <a href="#financas-pessoais">Finanças Pessoais</a>
+        </div>
+
+        <!-- Article about Finanças Pessoais -->
+        <article id="financas-pessoais">
+          <h2>Finanças Pessoais</h2>
+          <p>
+            As finanças pessoais desempenham um papel crucial na qualidade de
+            vida de cada indivíduo. Ter controle sobre suas finanças não apenas
+            proporciona segurança, mas também abre portas para oportunidades
+            futuras. Neste artigo, exploraremos algumas dicas essenciais de
+            economia, orientações para investidores iniciantes e estratégias
+            para um planejamento financeiro sólido.
+          </p>
+
+          <h3>Dicas de Economia</h3>
+          <ol>
+            <li>
+              <h3>Orçamento Consciente:</h3>
+              <ul>
+                <li>Estabeleça um orçamento mensal realista.</li>
+                <li>
+                  Acompanhe despesas e categorize gastos para identificar áreas
+                  de melhoria.
+                </li>
+              </ul>
+            </li>
+
+            <li>
+              <h3>Controle de Dívidas:</h3>
+              <ul>
+                <li>Priorize o pagamento de dívidas de alta taxa de juros.</li>
+                <li>
+                  Consolide dívidas quando possível e negocie taxas de juros.
+                </li>
+              </ul>
+            </li>
+
+            <li>
+              <h3>Fundo de Emergência:</h3>
+              <ul>
+                <li>
+                  Mantenha um fundo equivalente a 3 a 6 meses de despesas.
+                </li>
+                <li>Utilize esse fundo apenas para emergências genuínas.</li>
+              </ul>
+            </li>
+
+            <li>
+              <h3>Compras Inteligentes:</h3>
+              <ul>
+                <li>Pesquise antes de fazer compras e aproveite descontos.</li>
+                <li>
+                  Evite compras por impulso e planeje grandes gastos com
+                  antecedência.
+                </li>
+              </ul>
+            </li>
+          </ol>
+
+          <h3>Investimentos para Iniciantes</h3>
+          <ol>
+            <li>
+              <h3>Educação Financeira:</h3>
+              <ul>
+                <li>
+                  Invista tempo para entender os fundamentos do mercado
+                  financeiro.
+                </li>
+                <li>
+                  Utilize recursos online, livros e cursos para aprender sobre
+                  diferentes tipos de investimentos.
+                </li>
+              </ul>
+            </li>
+
+            <li>
+              <h3>Diversificação de Carteira:</h3>
+              <ul>
+                <li>
+                  Evite concentrar seus investimentos em uma única classe de
+                  ativos.
+                </li>
+                <li>Busque diversificação para reduzir riscos.</li>
+              </ul>
+            </li>
+
+            <li>
+              <h3>Investimentos de Baixo Risco:</h3>
+              <ul>
+                <li>
+                  Considere opções de investimento de baixo risco, como títulos
+                  do governo.
+                </li>
+                <li>
+                  Equilibre seu portfólio de acordo com seu perfil de risco.
+                </li>
+              </ul>
+            </li>
+
+            <li>
+              <h3>Pensamento de Longo Prazo:</h3>
+              <ul>
+                <li>
+                  Não se deixe levar por flutuações de curto prazo no mercado.
+                </li>
+                <li>
+                  Planeje seus investimentos com foco no longo prazo e objetivos
+                  financeiros.
+                </li>
+              </ul>
+            </li>
+          </ol>
+
+          <h3>Estratégias para o Planejamento Financeiro</h3>
+          <ol>
+            <li>
+              <h3>Metas Financeiras Claras:</h3>
+              <ul>
+                <li>Defina metas financeiras de curto, médio e longo prazo.</li>
+                <li>Ajuste seu plano conforme alcança cada objetivo.</li>
+              </ul>
+            </li>
+
+            <li>
+              <h3>Revisões Periódicas:</h3>
+              <ul>
+                <li>
+                  Realize revisões regulares do seu orçamento e portfólio de
+                  investimentos.
+                </li>
+                <li>
+                  Ajuste sua estratégia com base em mudanças na vida e nas metas
+                  financeiras.
+                </li>
+              </ul>
+            </li>
+
+            <li>
+              <h3>Seguro Adequado:</h3>
+              <ul>
+                <li>
+                  Garanta que você tenha cobertura de seguro adequada para
+                  proteger seus ativos.
+                </li>
+                <li>
+                  Revise suas apólices regularmente para garantir que estejam
+                  atualizadas.
+                </li>
+              </ul>
+            </li>
+
+            <li>
+              <h3>Desenvolva Hábitos de Poupança:</h3>
+              <ul>
+                <li>
+                  Crie o hábito de poupar uma parte de sua renda regularmente.
+                </li>
+                <li>
+                  Automatize seus depósitos em contas de poupança ou
+                  investimentos.
+                </li>
+              </ul>
+            </li>
+          </ol>
+
+          <h3>Conclusão</h3>
+          <p>
+            O caminho para uma saúde financeira duradoura começa com práticas
+            sólidas de economia, investimentos prudentes e um planejamento
+            financeiro estratégico. Independentemente de estar apenas começando
+            ou já sendo um investidor experiente, a educação contínua e a
+            adaptação às mudanças são fundamentais para alcançar a estabilidade
+            financeira. Ao seguir essas dicas e estratégias, você estará no
+            caminho certo para construir um futuro financeiramente sólido.
+          </p>
+        </article>
+      </main>
+    </div>
+
+    <script>
+      // Adicionando interatividade básica com JavaScript
+      const articles = document.querySelectorAll("article");
+
+      articles.forEach((article) => {
+        article.addEventListener("click", () => {
+          // Adicione a lógica de interatividade desejada aqui
+          alert("Você clicou em um artigo!");
+        });
+      });
+      // Função para mostrar/ocultar o menu
+      function toggleMenu() {
+        var menu = document.getElementById("menu");
+        var main = document.getElementById("main");
+
+        if (menu.style.left === "-250px") {
+          menu.style.left = "0";
+          main.style.marginLeft = "250px";
+        } else {
+          menu.style.left = "-250px";
+          main.style.marginLeft = "0";
+        }
+      }
+    </script>
+  </body>
+</html>

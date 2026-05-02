@@ -1,0 +1,175 @@
+/* Estilos globais */
+body {
+  font-family: "Arial", sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #f4f4f4;
+  /* Fundo claro */
+  color: #333;
+  /* Texto em cinza escuro */
+  transition: background-color 0.3s, color 0.3s;
+}
+
+/* Cabeçalho */
+header {
+  background-color: #005f99;
+  /* Azul escuro */
+  color: white;
+  padding: 1.5em;
+  text-align: center;
+}
+
+/* Títulos */
+h1 {
+  font-size: 2em;
+  margin: 0;
+  color: #fff;
+  /* Título em branco */
+}
+
+h2 {
+  color: #333;
+  /* Azul escuro */
+}
+
+/* Estilos para a div textinho */
+.textinho {
+  background-color: #005f99;
+  /* Fundo branco */
+  border-radius: 10px;
+  /* Bordas arredondadas */
+  padding: 20px;
+  /* Espaçamento interno */
+  margin: 20px 500px;
+  /* Margens laterais e superior */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  /* Sombra leve */
+  text-align: justify;
+  /* Justifica o texto */
+  color: #fff;
+}
+
+/* Caixa de navegação */
+.navigation-boxes {
+  display: flex;
+  gap: 20px;
+  margin-top: 20px;
+  justify-content: center;
+  /* Alinha as caixas ao centro */
+  flex-wrap: wrap;
+  /* Permite que as caixas se ajustem em várias linhas */
+}
+
+.box {
+  flex: 0 0 calc(33.333% - 20px);
+  /* 3 caixas por linha */
+  padding: 20px;
+  background-color: #005f99;
+  /* Azul */
+  color: white;
+  /* Texto em branco */
+  text-align: center;
+  border-radius: 8px;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.box:hover {
+  background-color: #004875;
+  /* Azul escuro ao passar o mouse */
+}
+
+.box h3 {
+  margin: 0;
+}
+
+.box a {
+  color: white;
+  /* Links em branco */
+  text-decoration: none;
+}
+
+.box p {
+  margin-top: 10px;
+  font-size: 0.9em;
+}
+
+/* Estilos de botão */
+button {
+  background-color: #005f99;
+  /* Azul */
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  cursor: pointer;
+  border-radius: 5px;
+  transition: background-color 0.3s;
+}
+
+button:hover {
+  background-color: #004875;
+  /* Azul escuro ao passar o mouse */
+}
+
+/* Modo escuro */
+body.dark-mode {
+  background-color: #2a2a2a;
+  /* Fundo escuro */
+  color: #fff;
+  /* Texto em branco */
+}
+
+body.dark-mode .box {
+  background-color: #444;
+  /* Fundo das caixas em modo escuro */
+  color: #fff;
+  /* Texto em branco nas caixas */
+}
+
+body.dark-mode .box:hover {
+  background-color: #555;
+  /* Fundo das caixas em modo escuro ao passar o mouse */
+}
+
+body.dark-mode h2 {
+  color: #fff;
+  /* Azul claro */
+}
+
+body.dark-mode header {
+  background-color: #444;
+  /* Azul escuro */
+}
+
+/* Modo escuro para a div textinho */
+body.dark-mode .textinho {
+  background-color: #333;
+  /* Fundo escuro */
+  color: #fff;
+  /* Texto em branco */
+}
+
+/* Modo escuro para o botão */
+body.dark-mode button {
+  background-color: #444;
+  /* Fundo do botão em modo escuro */
+  color: #fff;
+  /* Texto em branco */
+}
+
+body.dark-mode button:hover {
+  background-color: #555;
+}
+
+/* Estilos do main */
+main {
+  text-align: center;
+  /* Centraliza o texto e o botão */
+  margin-top: 20px;
+  /* Adiciona uma margem no topo */
+}
+
+/* Estilos do botão */
+button {
+  margin-top: 20px;
+  /* Adiciona uma margem no topo do botão */
+}

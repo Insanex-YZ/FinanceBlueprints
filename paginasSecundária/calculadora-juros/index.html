@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculadora de Juros Compostos</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="card">
+      <h2>Calculadora de Juros Compostos</h2>
+      <label for="initialAmount">Valor Inicial:</label>
+      <input type="number" id="initialAmount" placeholder="Ex: 1000" />
+
+      <label for="interestRate">Taxa de Juros Anual (%):</label>
+      <input type="number" id="interestRate" placeholder="Ex: 5" />
+
+      <label for="years">Anos:</label>
+      <input type="number" id="years" placeholder="Ex: 10" />
+
+      <button onclick="calculateCompoundInterest()">Calcular</button>
+
+      <p id="interestResult"></p>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>

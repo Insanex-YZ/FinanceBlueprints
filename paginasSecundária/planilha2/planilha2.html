@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FinanceBlueprints.com</title>
+
+    <style>
+      /* Estilos existentes (não alterados) */
+      body {
+        font-family: "Arial", sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #f9f9f9;
+        color: #333;
+      }
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background-color: #333;
+        color: #fff;
+        text-align: center;
+        padding: 1em 0;
+      }
+
+      h1 {
+        color: #fff;
+        margin: 0;
+        margin-left: 40%;
+      }
+
+      #btMenu {
+        background-color: transparent;
+        color: #fff;
+        border: none;
+        padding: 10px;
+        cursor: pointer;
+        margin-right: 25%;
+      }
+
+      main {
+        max-width: 800px;
+        margin: 20px auto;
+        padding: 20px;
+        background-color: #fff;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+      }
+
+      th,
+      td {
+        border: 1px solid #ddd;
+        padding: 10px;
+        text-align: center;
+      }
+
+      th {
+        background-color: #007bff;
+        color: #fff;
+      }
+
+      input {
+        width: 100%;
+        padding: 8px;
+        box-sizing: border-box;
+      }
+
+      button {
+        background-color: #007bff;
+        color: #fff;
+        border: none;
+        padding: 10px;
+        cursor: pointer;
+        display: block;
+        margin-top: 10px;
+        border-radius: 15px;
+      }
+
+      canvas {
+        margin-top: 20px;
+        display: block;
+      }
+
+      #pie-chart {
+        margin-top: 20px;
+      }
+      /*Menu*/
+      #menu {
+        position: fixed;
+        left: -250px;
+        width: 250px;
+        height: 100%;
+        background: #333;
+        padding-top: 50px;
+        transition: 0.5s;
+      }
+
+      #menu a {
+        padding: 15px;
+        text-decoration: none;
+        font-size: 20px;
+        color: white;
+        display: block;
+        transition: 0.3s;
+      }
+
+      #menu a:hover {
+        background-color: #555;
+      }
+
+      #main {
+        transition: margin-left 0.5s;
+        padding: 16px;
+      }
+      #buttonsContainer {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 10px;
+      }
+
+      #buttonsContainer button {
+        width: 48%; /* Ajuste conforme necessário */
+      }
+      #financial-table-body tr:last-child {
+        background-color: #f2f2f2;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Finance Blueprints</h1>
+      <button onclick="toggleMenu()" id="btMenu">
+        <img
+          src="https://icon-library.com/images/white-menu-icon/white-menu-icon-0.jpg"
+          height="20"
+          width="20"
+        />
+      </button>
+    </header>
+    <div id="menu">
+      <a href="index.html" onclick="toggleMenu()">Início</a>
+      <a href="planilha1.html" onclick="toggleMenu()">Planilha 1</a>
+      <a href="planilha2.html" onclick="toggleMenu()">Planilha 2</a>
+      <a href="Blog.html" onclick="toggleMenu()">Dicas Financeiras</a>
+    </div>
+
+    <div id="main">
+      <main>
+        <table>
+          <thead>
+            <tr>
+              <th>Mês</th>
+              <th>Receitas</th>
+              <th>Despesas</th>
+              <th>Meta Receitas</th>
+              <th>Meta Despesas</th>
+              <th>Saldo</th>
+              <th>Meta x Receitas</th>
+              <th>Meta x Despesas</th>
+            </tr>
+          </thead>
+
+          <tbody id="financial-table-body">
+            <!-- Linhas da tabela carregadas dinamicamente usando JavaScript -->
+          </tbody>
+        </table>
+
+        <div id="buttonsContainer">
+          <button onclick="addRow()" id="addMonthButton">Adicionar Mês</button>
+          <button onclick="removeRow()">Remover Mês</button>
+          <button onclick="tirarScreenshot()">Tirar Screenshot</button>
+        </div>
+
+        <canvas id="bar-chart" width="800" height="400"></canvas>
+        <canvas id="myChart" width="400" height="200"></canvas>
+      </main>
+    </div>
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+      const months = [
+        "Janeiro",
+        "Fevereiro",
+        "Março",
+        "Abril",
+        "Maio",
+        "Junho",
+        "Julho",
+        "Agosto",
+        "Setembro",
+        "Outubro",
+        "Novembro",
+        "Dezembro",
+      ];
+
+      const receitas = [];
+      const metaReceitas = [];
+      const despesas = [];
+      const metaDespesas = [];
+
+      function addRow() {
+        const tableBody = document.getElementById("financial-table-body");
+
+        // Verifica se já é dezembro
+        if (tableBody.rows.length >= months.length) {
+          document.getElementById("addMonthButton").style.display = "none";
+          return;
+        }
+
+        const newRow = tableBody.insertRow();
+
+        for (let i = 0; i < 8; i++) {
+          const cell = newRow.insertCell();
+          const input = document.createElement("input");
+          input.type = "text";
+          cell.appendChild(input);
+
+          if (i === 0) {
+            input.value = months[newRow.rowIndex - 1] || "";
+            input.readOnly = true;
+          } else if (i === 3) {
+            input.placeholder = "Meta Receitas";
+            input.addEventListener("input", updateCharts);
+          } else if (i === 4) {
+            input.placeholder = "Meta Despesas";
+            input.addEventListener("input", updateCharts);
+          } else {
+            input.placeholder = i % 2 === 1 ? "Receitas" : "Despesas";
+            input.addEventListener("input", function () {
+              updateCharts();
+            });
+          }
+        }
+        // Atualize os valores do último mês
+        receitaLastMonth =
+          parseFloat(newRow.cells[1].querySelector("input").value) || 0;
+        despesaLastMonth =
+          parseFloat(newRow.cells[2].querySelector("input").value) || 0;
+        metaReceitaLastMonth =
+          parseFloat(newRow.cells[3].querySelector("input").value) || 0;
+        metaDespesaLastMonth =
+          parseFloat(newRow.cells[4].querySelector("input").value) || 0;
+
+        // Remova a célula extra, se existir
+        if (newRow.cells.length > 8) {
+          newRow.deleteCell(-1);
+        }
+
+        updateCharts();
+      }
+
+      function updateCharts() {
+        const tableRows = Array.from(
+          document.getElementById("financial-table-body").rows
+        );
+
+        tableRows.forEach((row, index) => {
+          const receita =
+            parseFloat(row.cells[1].querySelector("input").value) || 0;
+          const despesa =
+            parseFloat(row.cells[2].querySelector("input").value) || 0;
+          const metaReceitas =
+            parseFloat(row.cells[3].querySelector("input").value) || 0;
+          const metaDespesas =
+            parseFloat(row.cells[4].querySelector("input").value) || 0;
+
+          const saldo = receita - despesa;
+          const rXm = (receita / metaReceitas) * 100 || 0;
+          const dXm = (despesa / metaDespesas) * 100 || 0;
+
+          row.cells[5].querySelector("input").value = saldo.toFixed(2);
+          row.cells[6].querySelector("input").value = rXm.toFixed(2);
+          row.cells[7].querySelector("input").value = dXm.toFixed(2);
+        });
+
+        updateBarChart();
+      }
+
+      function removeRow() {
+        const tableBody = document.getElementById("financial-table-body");
+        if (tableBody.rows.length > 0) {
+          tableBody.deleteRow(tableBody.rows.length - 1);
+          document.getElementById("addMonthButton").style.display = "block";
+          updateCharts();
+        }
+      }
+
+      function destroyBarChart() {
+        const chartElement = document.getElementById("bar-chart");
+        const ctx = chartElement.getContext("2d");
+
+        // Limpar o canvas
+        ctx.clearRect(0, 0, chartElement.width, chartElement.height);
+
+        // Destruir o gráfico existente, se houver
+        if (window.barChart) {
+          window.barChart.destroy();
+        }
+      }
+      function updateBarChart() {
+        // Destruir o gráfico existente antes de criar um novo
+        destroyBarChart();
+        const ctx = document.getElementById("bar-chart").getContext("2d");
+
+        // Limpar os dados antigos
+        receitas.length = 0;
+        metaReceitas.length = 0;
+        despesas.length = 0;
+        metaDespesas.length = 0;
+
+        const tableRows = Array.from(
+          document.getElementById("financial-table-body").rows
+        );
+
+        tableRows.forEach((row, index) => {
+          const receita =
+            parseFloat(row.cells[1].querySelector("input").value) || 0;
+          const despesa =
+            parseFloat(row.cells[2].querySelector("input").value) || 0;
+          const metaReceita =
+            parseFloat(row.cells[3].querySelector("input").value) || 0;
+          const metaDespesa =
+            parseFloat(row.cells[4].querySelector("input").value) || 0;
+
+          receitas.push(receita);
+          metaReceitas.push(metaReceita);
+          despesas.push(despesa);
+          metaDespesas.push(metaDespesa);
+        });
+
+        const totalReceitas = receitas.reduce((acc, val) => acc + val, 0);
+        const totalMetaReceitas = metaReceitas.reduce(
+          (acc, val) => acc + val,
+          0
+        );
+        const totalDespesas = despesas.reduce((acc, val) => acc + val, 0);
+        const totalMetaDespesas = metaDespesas.reduce(
+          (acc, val) => acc + val,
+          0
+        );
+        const totalSaldo = totalReceitas - totalDespesas;
+        const totalMetaSaldo = totalMetaReceitas - totalMetaDespesas;
+
+        // Criar o gráfico apenas se houver dados
+        if (
+          receitas.length > 0 ||
+          despesas.length > 0 ||
+          metaReceitas.length > 0 ||
+          metaDespesas.length > 0
+        ) {
+          window.barChart = new Chart(ctx, {
+            type: "bar",
+            data: {
+              labels: [
+                "Receitas",
+                "Meta Receitas",
+                "Despesas",
+                "Meta Despesas",
+                "Saldo",
+                "Meta Saldo",
+              ],
+              datasets: [
+                {
+                  label: "Valores",
+                  data: [
+                    totalReceitas,
+                    totalMetaReceitas,
+                    totalDespesas,
+                    totalMetaDespesas,
+                    totalSaldo,
+                    totalMetaSaldo,
+                  ],
+                  backgroundColor: [
+                    "rgba(75, 192, 192, 0.2)",
+                    "rgba(255, 99, 132, 0.2)",
+                    "rgba(255, 255, 0, 0.2)",
+                    "rgba(0, 0, 255, 0.2)",
+                    "rgba(255, 165, 0, 0.2)",
+                    "rgba(128, 128, 128, 0.2)",
+                  ],
+                  borderColor: [
+                    "rgba(75, 192, 192, 1)",
+                    "rgba(255, 99, 132, 1)",
+                    "rgba(255, 255, 0, 1)",
+                    "rgba(0, 0, 255, 1)",
+                    "rgba(255, 165, 0, 1)",
+                    "rgba(128, 128, 128, 1)",
+                  ],
+                  borderWidth: 1,
+                },
+              ],
+            },
+            options: {
+              scales: {
+                y: {
+                  beginAtZero: true,
+                },
+              },
+            },
+          });
+        }
+      }
+      function tirarScreenshot() {
+        // Capturar o elemento body para tirar um screenshot de toda a página
+        const body = document.body;
+
+        // Usar html2canvas para criar uma representação visual da página
+        html2canvas(body).then((canvas) => {
+          // Criar um elemento de imagem a partir do canvas
+          const imagem = new Image();
+          imagem.src = canvas.toDataURL();
+
+          // Abrir a imagem em uma nova janela (pode ser modificada conforme necessário)
+          const novaJanela = window.open();
+          novaJanela.document.write(
+            '<img src="' + imagem.src + '" alt="Screenshot">'
+          );
+        });
+      }
+      function toggleMenu() {
+        var menu = document.getElementById("menu");
+        var main = document.getElementById("main");
+
+        if (menu.style.left === "-250px") {
+          menu.style.left = "0";
+          main.style.marginLeft = "250px";
+        } else {
+          menu.style.left = "-250px";
+          main.style.marginLeft = "0";
+        }
+      }
+    </script>
+  </body>
+</html>
